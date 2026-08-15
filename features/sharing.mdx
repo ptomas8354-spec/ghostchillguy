@@ -1,0 +1,161 @@
+---
+title: "Share Captures and Control Link Access in Shot"
+sidebarTitle: "Sharing"
+description: "Every Shot capture gets a unique shareable link. Control visibility, set passwords or expiry rules, embed captures on the web, and organize your library."
+---
+
+Sharing is built into every step of the Shot workflow. The moment a screenshot or recording is saved, Shot generates a unique link you can send to anyone. From that same link settings panel, you control exactly who can view it, how long it stays active, and whether it can be downloaded or embedded.
+
+## Shareable Links
+
+Every capture you save to Shot automatically receives a unique shareable link in the format:
+
+```
+https://shot.new/s/abc123
+```
+
+The link is copied to your clipboard automatically when you click **Share** in the capture toolbar, so you can paste it into a chat, email, or document without any extra steps.
+
+<Note>
+  Links are live immediately — recipients can open them before the upload has fully completed. Shot streams the content progressively so viewers see the capture as soon as possible.
+</Note>
+
+## Copying a Link from the Capture Toolbar
+
+The fastest way to share a capture is directly from the toolbar that appears after every screenshot or recording.
+
+<Steps>
+  <Step title="Take a screenshot or recording">
+    Use any capture mode or press a keyboard shortcut. The capture toolbar appears over the preview automatically.
+  </Step>
+  <Step title="Click Share">
+    Click the **Share** button in the toolbar. Shot uploads the capture (if not already uploaded) and copies the shareable link to your clipboard immediately.
+  </Step>
+  <Step title="Paste and send">
+    Paste the link wherever you need it. Recipients see a full-screen viewer with the capture, with no Shot account required to view.
+  </Step>
+</Steps>
+
+## Link Settings
+
+Open any capture in the Shot library and click the **Link** icon (chain) in the top-right corner to access its link settings.
+
+### Visibility
+
+<Tabs>
+  <Tab title="Public (Default)">
+    Anyone with the link can view the capture. No sign-in is required. This is the default for all new captures.
+  </Tab>
+  <Tab title="Password-Protected">
+    Viewers must enter a password before accessing the capture. Set the password in **Link Settings → Require password**. You can change or remove the password at any time without changing the link URL.
+  </Tab>
+  <Tab title="Workspace Only">
+    Only members of your Shot workspace (Team plan) can view the capture when signed in. Anyone outside the workspace who opens the link sees a "not authorized" message.
+
+    <Note>
+      Workspace-only links are available on the Team plan. If you downgrade, existing workspace-only links revert to public visibility.
+    </Note>
+  </Tab>
+</Tabs>
+
+### Link Expiry
+
+Set a capture link to expire automatically so you do not have to remember to delete it manually.
+
+<AccordionGroup>
+  <Accordion title="Expire After N Days">
+    Enter a number of days in **Link Settings → Expire after → Days**. After that many days from the time of the first link generation, the link stops working and displays an "expired" message to viewers.
+  </Accordion>
+  <Accordion title="Expire After N Views">
+    Enter a view count in **Link Settings → Expire after → Views**. Once the capture has been opened that many times, the link deactivates. Each unique page load counts as one view.
+  </Accordion>
+  <Accordion title="Combining Expiry Rules">
+    You can set both a day limit and a view limit at the same time. The link expires as soon as whichever condition is met first.
+  </Accordion>
+</AccordionGroup>
+
+<Tip>
+  To reset a link's expiry counter without changing the URL, open **Link Settings** and click **Reset expiry**. This is useful when you want to reshare a capture that hit its view limit.
+</Tip>
+
+## Embed Code
+
+Embed any capture directly on a webpage using the auto-generated `<iframe>` snippet.
+
+<Steps>
+  <Step title="Open Link Settings">
+    Navigate to the capture in your library and click the **Link** icon.
+  </Step>
+  <Step title="Copy the embed code">
+    Under **Embed**, click **Copy embed code**. Shot copies an `<iframe>` snippet to your clipboard.
+  </Step>
+  <Step title="Paste into your page">
+    Paste the snippet into any HTML file, CMS, or documentation platform that accepts embed code. The capture renders responsively inside the frame.
+  </Step>
+</Steps>
+
+The snippet looks like this:
+
+```html
+<iframe
+  src="https://shot.new/embed/s/abc123"
+  width="100%"
+  height="480"
+  frameborder="0"
+  allowfullscreen
+></iframe>
+```
+
+<Warning>
+  Embedded captures respect the link's visibility settings. If you set a link to password-protected or workspace-only after embedding it, viewers of the embed will see an access-denied screen instead of the capture.
+</Warning>
+
+## Downloading a Capture
+
+Any capture saved to your Shot library can be downloaded as a file for use outside of Shot.
+
+| Capture Type | Available Download Formats |
+|---|---|
+| Screenshot | PNG, JPEG, WebP |
+| Recording | MP4, GIF |
+
+To download, open the capture in the library viewer and click the **Download** icon in the top-right toolbar. Choose your preferred format from the dropdown that appears.
+
+## Shot Library
+
+The Shot library at [shot.new/library](https://shot.new/library) is the central home for all your captures.
+
+<AccordionGroup>
+  <Accordion title="Browsing Your Library">
+    Captures are displayed in reverse-chronological order by default. Toggle between **Grid** and **List** views using the icons in the top-right. In Grid view, hover over a thumbnail to see a quick-action bar for copying the link, editing, or deleting.
+  </Accordion>
+  <Accordion title="Searching Captures">
+    Use the search bar at the top of the library to search by capture name, date, or tags. Shot also performs OCR on screenshots automatically, so you can search for text visible inside a captured image (Pro and Team plans).
+  </Accordion>
+  <Accordion title="Organizing with Collections">
+    Create a collection by clicking **+ New Collection** in the left sidebar. Drag captures into collections, or right-click a capture and choose **Add to Collection**. A single capture can belong to multiple collections.
+  </Accordion>
+  <Accordion title="Renaming Captures">
+    Click the capture name in the viewer or list view to rename it. Names appear in the browser tab when recipients open a shared link, so descriptive names improve the viewer experience.
+  </Accordion>
+</AccordionGroup>
+
+## Deleting a Capture
+
+Deleting a capture permanently removes it from your Shot library and immediately invalidates its shareable link.
+
+<Steps>
+  <Step title="Select the capture">
+    In the library, right-click the capture thumbnail (Grid view) or click the three-dot menu (List view).
+  </Step>
+  <Step title="Click Delete">
+    Choose **Delete** from the context menu. A confirmation dialog appears.
+  </Step>
+  <Step title="Confirm deletion">
+    Click **Delete permanently** to confirm. The capture is removed instantly and cannot be recovered.
+  </Step>
+</Steps>
+
+<Warning>
+  Deletion is irreversible. Anyone who opens the capture's shareable link after deletion will see a "capture not found" error. Download the file locally before deleting if you want to keep a copy.
+</Warning>

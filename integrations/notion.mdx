@@ -1,0 +1,80 @@
+---
+title: "Embed Shot Captures as Rich Previews in Notion"
+sidebarTitle: "Notion"
+description: "Paste any Shot link into Notion to embed a live inline preview, or trigger a capture directly from Notion using the /shot slash command."
+---
+
+The Shot–Notion integration makes visual context a first-class citizen in your Notion pages. Once connected, any Shot link you paste into Notion renders as a rich inline preview — your teammates see the screenshot or recording thumbnail right inside the page without clicking away. You can also trigger a capture directly from Notion using a slash command, so you never have to switch apps mid-thought.
+
+## Connect Shot to Notion
+
+<Steps>
+  <Step title="Open Integration Settings">
+    In Shot, click your workspace avatar and select **Settings**. Go to the **Integrations** tab.
+  </Step>
+  <Step title="Initiate the Notion Connection">
+    Find the **Notion** card and click **Connect**. Shot opens a Notion OAuth authorization window.
+  </Step>
+  <Step title="Grant Access to Your Notion Workspace">
+    Select the Notion workspace you want to connect. Choose which pages or databases Shot is allowed to access — you can grant access to your entire workspace or restrict it to specific pages. Click **Allow access**.
+  </Step>
+  <Step title="Confirm the Connection">
+    Notion redirects you back to Shot. The Notion card in **Settings > Integrations** shows a green **Connected** badge. The integration is now active.
+  </Step>
+</Steps>
+
+<Note>
+  Shot requests the minimum Notion permissions needed to insert content and read page structure. It does not read or modify existing page content outside of what you explicitly embed.
+</Note>
+
+## Embed a Capture in a Notion Page
+
+Embedding a Shot capture in Notion requires no special steps — paste and go.
+
+1. Open any capture in Shot and copy its share link using the **Copy Link** button in the toolbar.
+2. Open the Notion page where you want to embed the capture.
+3. Paste the Shot link on a new line.
+4. Notion detects the Shot URL and displays an **Embed** prompt — click **Embed link**.
+
+The capture renders as an inline preview block with a thumbnail. Clicking the preview opens the full capture in Shot.
+
+<Tip>
+  You can resize the embedded preview block in Notion by dragging its edges, just like any other Notion embed.
+</Tip>
+
+## Trigger a Capture from Notion with `/shot`
+
+The `/shot` slash command lets you take a screenshot or start a recording without leaving Notion.
+
+1. Place your cursor on an empty line in any Notion page.
+2. Type `/shot` and select **Shot – Capture Screen** from the command menu.
+3. Shot opens in the foreground. Take your screenshot or recording as normal.
+4. When you save or stop the capture, Shot automatically inserts the embed back into the Notion page at the cursor position.
+
+<Tip>
+  The `/shot` command is available in any Notion page you have edit access to, including team wikis and project databases.
+</Tip>
+
+## Privacy and Embed Limitations
+
+Embedded Shot captures respect the privacy setting of the underlying link.
+
+<Warning>
+  Private Shot links — those restricted to specific people or requiring a password — will **not** render as previews in Notion. Notion (and your teammates) will see a plain URL instead of an inline embed. Switch the capture's visibility to **Anyone with the link** in Shot's share settings to enable the rich preview.
+</Warning>
+
+Keep these additional limitations in mind:
+
+- Captures from **deleted Shot workspaces** will show a broken embed placeholder in Notion.
+- Video recordings embed as a static thumbnail with a play button. Playback happens in Shot, not inline in Notion.
+- The `/shot` slash command requires the Shot desktop app to be installed and running.
+
+## Disconnect Notion
+
+1. Go to **Settings > Integrations > Notion**.
+2. Click **Disconnect** next to the connected workspace.
+3. Confirm by clicking **Yes, disconnect**.
+
+<Warning>
+  Disconnecting removes Shot's access to your Notion workspace. Existing embeds already placed in Notion pages continue to display (as long as the Shot links remain active), but the `/shot` slash command stops working and new embeds will not be created automatically.
+</Warning>

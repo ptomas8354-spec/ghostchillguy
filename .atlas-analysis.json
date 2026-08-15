@@ -1,0 +1,101 @@
+{
+  "projectType": "saas",
+  "projectName": "Shot",
+  "projectDescription": "Shot is a fast, intuitive screenshot and screen recording tool that lets users capture, annotate, and share visual content in seconds.",
+  "theme": "almond",
+  "primaryColor": "#ef7025",
+  "lightColor": "#eec9bc",
+  "darkColor": "#4fa1ab",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "quickstart",
+              "installation"
+            ]
+          },
+          {
+            "group": "Core Features",
+            "pages": [
+              "features/screenshots",
+              "features/screen-recording",
+              "features/annotations",
+              "features/sharing"
+            ]
+          },
+          {
+            "group": "Integrations",
+            "pages": [
+              "integrations/overview",
+              "integrations/slack",
+              "integrations/notion",
+              "integrations/jira"
+            ]
+          },
+          {
+            "group": "Account & Settings",
+            "pages": [
+              "account/profile",
+              "account/workspaces",
+              "account/billing"
+            ]
+          },
+          {
+            "group": "Help",
+            "pages": [
+              "help/faq",
+              "help/troubleshooting"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "API Reference",
+        "groups": [
+          {
+            "group": "Overview",
+            "pages": [
+              "api/introduction",
+              "api/authentication"
+            ]
+          },
+          {
+            "group": "Endpoints",
+            "pages": [
+              "api/captures",
+              "api/recordings",
+              "api/shares",
+              "api/webhooks"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "One-click screenshots and screen recordings",
+    "In-app annotation tools (arrows, text, shapes, blur)",
+    "Instant shareable links for captured content",
+    "Workspace and team collaboration",
+    "Slack, Notion, and Jira integrations",
+    "Keyboard shortcuts for fast capture workflows",
+    "Cloud storage with searchable media library",
+    "Public REST API for programmatic access"
+  ],
+  "publicApiSurface": [
+    "GET /v1/captures",
+    "POST /v1/captures",
+    "GET /v1/captures/{id}",
+    "DELETE /v1/captures/{id}",
+    "GET /v1/recordings",
+    "POST /v1/recordings",
+    "POST /v1/shares",
+    "GET /v1/webhooks",
+    "POST /v1/webhooks"
+  ]
+}

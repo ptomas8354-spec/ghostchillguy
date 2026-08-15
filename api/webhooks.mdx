@@ -1,0 +1,279 @@
+---
+title: "Configure and Verify Shot Webhooks"
+sidebarTitle: "Webhooks"
+description: "Register HTTPS webhook endpoints to receive real-time Shot event notifications, then verify payload authenticity using HMAC-SHA256 request signatures."
+---
+
+Webhooks let your backend systems react to Shot events the moment they happen, without polling the API. When you register a webhook, Shot sends an HTTP `POST` request to your endpoint each time one of the subscribed events fires. You choose which events each endpoint listens to, and you can optionally provide a secret so Shot signs every payload — allowing you to verify that the request genuinely came from Shot and was not tampered with in transit.
+
+<Note>
+  Webhook endpoints must use **HTTPS**. Shot will reject any endpoint URL that
+  uses plain HTTP.
+</Note>
+
+---
+
+## Available Events
+
+| Event | When it fires |
+|-------|--------------|
+| `capture.created` | A new capture has been created successfully |
+| `capture.deleted` | A capture has been permanently deleted |
+| `recording.ready` | A recording has finished processing and is ready to view |
+| `share.viewed` | A share link has been opened by a viewer |
+
+---
+
+## List Webhooks
+
+<Tabs>
+  <Tab title="Endpoint">
+    ```
+    GET /v1/webhooks
+    ```
+
+    Returns all webhook endpoints registered for the authenticated user.
+  </Tab>
+  <Tab title="Response">
+    Returns a `data` array of [webhook objects](#webhook-object).
+
+    ```json
+    {
+      "data": [
+        {
+          "id": "wh_01hxyz",
+          "url": "https://yourapp.example.com/hooks/shot",
+          "events": ["capture.created", "recording.ready"],
+          "active": true,
+          "created_at": "2024-05-15T09:00:00Z"
+        }
+      ],
+      "meta": {
+        "total": 1,
+        "page": 1,
+        "per_page": 20,
+        "next_cursor": null
+      }
+    }
+    ```
+  </Tab>
+</Tabs>
+
+<CodeGroup>
+
+```bash curl
+curl https://api.shot.new/v1/webhooks \
+  -H "Authorization: Bearer sk_live_xxxxxxxxxxxx"
+```
+
+```javascript JavaScript
+const response = await fetch("https://api.shot.new/v1/webhooks", {
+  headers: {
+    Authorization: "Bearer sk_live_xxxxxxxxxxxx",
+  },
+});
+
+const { data } = await response.json();
+console.log(`You have ${data.length} webhook(s) configured`);
+```
+
+</CodeGroup>
+
+---
+
+## Register a Webhook
+
+<Tabs>
+  <Tab title="Endpoint">
+    ```
+    POST /v1/webhooks
+    ```
+
+    Registers a new HTTPS endpoint to receive Shot event notifications.
+
+    ### Body Parameters
+
+    <ParamField body="url" type="string" required>
+      The HTTPS URL of your endpoint. Shot will `POST` event payloads to this
+      address. Must begin with `https://`.
+    </ParamField>
+
+    <ParamField body="events" type="string[]" required>
+      An array of event names your endpoint should receive. At least one event
+      is required. See [Available Events](#available-events) for the full list.
+    </ParamField>
+
+    <ParamField body="secret" type="string">
+      An optional secret string used to sign webhook payloads with HMAC-SHA256.
+      If provided, Shot includes an `X-Shot-Signature` header on every delivery
+      so you can verify the request's authenticity. See
+      [Verifying Signatures](#verifying-signatures) below.
+    </ParamField>
+  </Tab>
+  <Tab title="Response">
+    Returns `201 Created` and the new [webhook object](#webhook-object).
+
+    ```json
+    {
+      "id": "wh_02iabc",
+      "url": "https://yourapp.example.com/hooks/shot",
+      "events": ["capture.created", "capture.deleted", "recording.ready"],
+      "active": true,
+      "created_at": "2024-06-01T16:00:00Z"
+    }
+    ```
+  </Tab>
+</Tabs>
+
+<CodeGroup>
+
+```bash curl
+curl -X POST https://api.shot.new/v1/webhooks \
+  -H "Authorization: Bearer sk_live_xxxxxxxxxxxx" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "url": "https://yourapp.example.com/hooks/shot",
+    "events": ["capture.created", "capture.deleted", "recording.ready"],
+    "secret": "whsec_your_signing_secret"
+  }'
+```
+
+```javascript JavaScript
+const response = await fetch("https://api.shot.new/v1/webhooks", {
+  method: "POST",
+  headers: {
+    Authorization: "Bearer sk_live_xxxxxxxxxxxx",
+    "Content-Type": "application/json",
+  },
+  body: JSON.stringify({
+    url: "https://yourapp.example.com/hooks/shot",
+    events: ["capture.created", "capture.deleted", "recording.ready"],
+    secret: "whsec_your_signing_secret",
+  }),
+});
+
+const webhook = await response.json();
+console.log("Webhook registered:", webhook.id);
+```
+
+</CodeGroup>
+
+---
+
+## Webhook Payload
+
+When an event fires, Shot sends a `POST` request to your endpoint with a JSON body structured like this:
+
+```json
+{
+  "id": "evt_01hxyz",
+  "event": "capture.created",
+  "created_at": "2024-06-01T12:05:00Z",
+  "data": {
+    "id": "cap_02iabc",
+    "url": "https://example.com",
+    "format": "png",
+    "width": 1280,
+    "height": 720,
+    "file_size": 318491,
+    "created_at": "2024-06-01T12:05:00Z",
+    "share_url": null,
+    "workspace_id": "ws_01abc"
+  }
+}
+```
+
+The `data` field contains the full resource object relevant to the event — a capture object for `capture.*` events, a recording object for `recording.*` events, and a share object for `share.*` events.
+
+Shot expects your endpoint to return any `2xx` status code within **10 seconds**. If your endpoint times out or returns a non-`2xx` status, Shot retries the delivery with exponential backoff for up to 24 hours before marking the delivery as failed.
+
+---
+
+## Verifying Signatures
+
+When you provide a `secret` during webhook registration, Shot computes an HMAC-SHA256 signature over the raw request body using your secret as the key. The resulting hex digest is sent in the `X-Shot-Signature` header with every delivery:
+
+```
+X-Shot-Signature: sha256=3b4e7f1a2c8d...
+```
+
+You should always verify this signature before processing a payload to ensure the request genuinely originated from Shot.
+
+<Warning>
+  Always compute the HMAC over the **raw request body bytes**, not over a
+  parsed JSON object. Any re-serialisation can change whitespace and produce a
+  different digest, causing valid payloads to fail verification.
+</Warning>
+
+<CodeGroup>
+
+```javascript Node.js
+import crypto from "crypto";
+
+function verifyWebhookSignature(rawBody, signatureHeader, secret) {
+  // signatureHeader is the value of X-Shot-Signature, e.g. "sha256=abc123..."
+  const [algorithm, receivedDigest] = signatureHeader.split("=");
+
+  if (algorithm !== "sha256") {
+    throw new Error(`Unexpected signature algorithm: ${algorithm}`);
+  }
+
+  const expectedDigest = crypto
+    .createHmac("sha256", secret)
+    .update(rawBody) // rawBody must be a Buffer or raw string, not parsed JSON
+    .digest("hex");
+
+  // Use timingSafeEqual to prevent timing attacks
+  const expected = Buffer.from(expectedDigest, "hex");
+  const received = Buffer.from(receivedDigest, "hex");
+
+  if (expected.length !== received.length) {
+    return false;
+  }
+
+  return crypto.timingSafeEqual(expected, received);
+}
+
+// Example usage in an Express handler
+app.post("/hooks/shot", express.raw({ type: "application/json" }), (req, res) => {
+  const signature = req.headers["x-shot-signature"];
+  const secret = process.env.SHOT_WEBHOOK_SECRET;
+
+  if (!verifyWebhookSignature(req.body, signature, secret)) {
+    return res.status(401).send("Invalid signature");
+  }
+
+  const event = JSON.parse(req.body);
+  console.log("Received event:", event.event, event.data.id);
+
+  res.sendStatus(200);
+});
+```
+
+</CodeGroup>
+
+---
+
+## Webhook Object
+
+<ResponseField name="id" type="string">
+  Unique identifier for the webhook, prefixed with `wh_`.
+</ResponseField>
+
+<ResponseField name="url" type="string">
+  The HTTPS endpoint URL Shot delivers event payloads to.
+</ResponseField>
+
+<ResponseField name="events" type="string[]">
+  The list of event names this webhook is subscribed to.
+</ResponseField>
+
+<ResponseField name="active" type="boolean">
+  Whether the webhook is currently active. Shot stops delivering events to
+  inactive webhooks. A webhook may be automatically deactivated after repeated
+  delivery failures.
+</ResponseField>
+
+<ResponseField name="created_at" type="string">
+  ISO 8601 timestamp indicating when the webhook was registered.
+</ResponseField>

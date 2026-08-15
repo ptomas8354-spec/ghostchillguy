@@ -1,0 +1,158 @@
+---
+title: "Create and Configure Share Links via the API"
+sidebarTitle: "Shares"
+description: "Generate public, workspace-scoped, or password-protected share links for captures and recordings, with optional expiry dates and per-link view count limits."
+---
+
+Share links let you distribute a capture or recording to an audience you control. You can make a link fully public, restrict it to members of your workspace, or protect it with a password. On top of visibility controls, you can optionally set an expiry date so the link stops working after a certain number of days, or cap the total number of times the link can be viewed. Once the view limit or expiry is reached, the link returns a "not found" response to protect content that was only meant for a limited audience.
+
+---
+
+## Create a Share Link
+
+```
+POST /v1/shares
+```
+
+Creates a new share link for a capture or recording you own. Each resource can have multiple share links with different visibility settings — for example, a public preview link and a time-limited link for a client review.
+
+### Body Parameters
+
+<ParamField body="resource_type" type="string" required>
+  The type of resource to share: `"capture"` or `"recording"`.
+</ParamField>
+
+<ParamField body="resource_id" type="string" required>
+  The ID of the capture or recording to share. Must belong to the authenticated
+  user.
+</ParamField>
+
+<ParamField body="visibility" type="string">
+  Controls who can access the link:
+
+  - `"public"` — anyone with the link can view it (default)
+  - `"workspace"` — only members of your workspace who are signed in can view it
+  - `"password"` — anyone with the link can view it after entering the password
+</ParamField>
+
+<ParamField body="password" type="string">
+  Required when `visibility` is `"password"`. The password viewers must enter
+  to access the content. Minimum 4 characters.
+</ParamField>
+
+<ParamField body="expires_in" type="integer">
+  Number of days from now after which the link expires. Omit or pass `null` for
+  a link that never expires.
+</ParamField>
+
+<ParamField body="max_views" type="integer">
+  Maximum number of times the link can be viewed. Omit or pass `null` for
+  unlimited views. Once the limit is reached, the link returns `404`.
+</ParamField>
+
+### Response
+
+Returns `201 Created` and the new [share object](#share-object).
+
+```json
+{
+  "id": "shr_01hxyz",
+  "url": "https://shot.new/s/abc123",
+  "resource_type": "capture",
+  "resource_id": "cap_02iabc",
+  "visibility": "password",
+  "expires_at": "2024-07-01T00:00:00Z",
+  "max_views": 50,
+  "view_count": 0,
+  "created_at": "2024-06-01T12:00:00Z"
+}
+```
+
+<CodeGroup>
+
+```bash curl
+curl -X POST https://api.shot.new/v1/shares \
+  -H "Authorization: Bearer sk_live_xxxxxxxxxxxx" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "resource_type": "capture",
+    "resource_id": "cap_02iabc",
+    "visibility": "password",
+    "password": "review2024",
+    "expires_in": 30,
+    "max_views": 50
+  }'
+```
+
+```javascript JavaScript
+const response = await fetch("https://api.shot.new/v1/shares", {
+  method: "POST",
+  headers: {
+    Authorization: "Bearer sk_live_xxxxxxxxxxxx",
+    "Content-Type": "application/json",
+  },
+  body: JSON.stringify({
+    resource_type: "capture",
+    resource_id: "cap_02iabc",
+    visibility: "password",
+    password: "review2024",
+    expires_in: 30,
+    max_views: 50,
+  }),
+});
+
+const share = await response.json();
+console.log("Share link created:", share.url);
+```
+
+</CodeGroup>
+
+<Note>
+  Shot does not return the password value in API responses. Store it separately
+  if you need to communicate it to your audience.
+</Note>
+
+---
+
+## Share Object
+
+All endpoints that return a share use this common shape.
+
+<ResponseField name="id" type="string">
+  Unique identifier for the share link, prefixed with `shr_`.
+</ResponseField>
+
+<ResponseField name="url" type="string">
+  The fully qualified share URL viewers can open in a browser, for example
+  `https://shot.new/s/abc123`.
+</ResponseField>
+
+<ResponseField name="resource_type" type="string">
+  The type of the shared resource: `"capture"` or `"recording"`.
+</ResponseField>
+
+<ResponseField name="resource_id" type="string">
+  The ID of the capture or recording this share points to.
+</ResponseField>
+
+<ResponseField name="visibility" type="string">
+  The access control setting for this link: `"public"`, `"workspace"`, or
+  `"password"`.
+</ResponseField>
+
+<ResponseField name="expires_at" type="string | null">
+  ISO 8601 timestamp after which the link stops working. `null` if the link
+  never expires.
+</ResponseField>
+
+<ResponseField name="max_views" type="integer | null">
+  The maximum number of allowed views. `null` if views are unlimited.
+</ResponseField>
+
+<ResponseField name="view_count" type="integer">
+  The total number of times this share link has been viewed so far.
+</ResponseField>
+
+<ResponseField name="created_at" type="string">
+  ISO 8601 timestamp indicating when the share link was created.
+</ResponseField>

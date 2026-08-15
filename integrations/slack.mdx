@@ -1,0 +1,90 @@
+---
+title: "Share Shot Captures Directly to Slack"
+sidebarTitle: "Slack"
+description: "Send screenshots and recordings to any Slack channel from the Shot toolbar, set default channels, and get notified when teammates view your captures."
+---
+
+The Shot–Slack integration turns every capture into a one-click share. After you connect your Slack workspace, a **Slack** option appears in the Shot share toolbar, letting you post screenshots and finished recordings to any channel you have access to — no copy-pasting links required. You can also configure a default channel per Shot workspace so your team's captures always land in the right place.
+
+## Connect Shot to Slack
+
+<Steps>
+  <Step title="Open Integration Settings">
+    In Shot, click your workspace avatar in the top-left corner and select **Settings**. Navigate to the **Integrations** tab.
+  </Step>
+  <Step title="Initiate the Slack Connection">
+    Find the **Slack** card and click **Connect**. Shot opens a Slack OAuth authorization window.
+  </Step>
+  <Step title="Authorize Shot in Slack">
+    Select the Slack workspace you want to connect from the dropdown, review the requested permissions, and click **Allow**. Shot requests only the permissions it needs to post messages and read your channel list.
+  </Step>
+  <Step title="Confirm the Connection">
+    After authorization, Slack redirects you back to Shot. The Slack card in **Settings > Integrations** shows a green **Connected** badge. Your Slack workspace is now linked.
+  </Step>
+</Steps>
+
+<Note>
+  You must be a member of the Slack workspace you're connecting. Shot does not require Slack admin privileges to complete the connection.
+</Note>
+
+## Share a Capture to Slack
+
+Once connected, sharing a capture takes only a few clicks from the Shot toolbar.
+
+1. Take a screenshot or finish a recording in Shot.
+2. Click the **Share** button in the Shot toolbar.
+3. Select **Slack** from the share destinations list.
+4. Use the channel picker to search for and select the channel you want to post to.
+5. Optionally add a message, then click **Send**.
+
+Shot posts the capture as a rich message with a preview thumbnail and the direct link. Channel members can view the full capture without needing a Shot account.
+
+<Tip>
+  Hold **⌘** (Mac) or **Ctrl** (Windows) while clicking **Send** to open the Slack message in your browser immediately after posting.
+</Tip>
+
+## Set a Default Slack Channel
+
+If your team consistently shares captures to the same channel, set a default so you skip the channel picker step.
+
+1. Go to **Settings > Integrations > Slack**.
+2. Click **Configure** next to the connected workspace.
+3. Choose a channel from the **Default Channel** dropdown.
+4. Click **Save**.
+
+From now on, clicking **Share > Slack** pre-selects that channel. You can still override it per capture before sending.
+
+## View Notifications for Your Captures
+
+Shot sends you a Slack direct message whenever someone opens a capture you shared. The DM includes the capture name, the viewer's approximate location (if available), and a link back to Shot's analytics for that capture.
+
+To enable or disable these notifications:
+
+1. Go to **Settings > Integrations > Slack**.
+2. Toggle **Notify me in Slack when someone views my capture** on or off.
+3. Click **Save**.
+
+<Note>
+  View notifications are sent to you personally via DM — they are not posted to the shared channel.
+</Note>
+
+## Auto-Post Recordings When They Finish
+
+You can configure Shot to automatically post a recording to a Slack channel as soon as the recording stops processing.
+
+1. Go to **Settings > Integrations > Slack**.
+2. Enable **Auto-post finished recordings**.
+3. Select the target channel (or leave it set to your default channel).
+4. Click **Save**.
+
+Shot posts the recording with a "Just recorded" label so your team knows it's fresh.
+
+## Disconnect Slack
+
+1. Go to **Settings > Integrations > Slack**.
+2. Click **Disconnect** next to the connected workspace.
+3. Confirm by clicking **Yes, disconnect** in the dialog.
+
+<Warning>
+  Disconnecting removes Shot's access token from your Slack workspace. Any auto-post rules and default channel settings are deleted and cannot be recovered. You will need to reconnect and reconfigure if you want to restore the integration.
+</Warning>

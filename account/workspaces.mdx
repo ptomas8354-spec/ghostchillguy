@@ -1,0 +1,128 @@
+---
+title: "Set Up and Manage Your Shot Team Workspace"
+sidebarTitle: "Workspaces"
+description: "Create team workspaces, invite members with role-based permissions, manage your shared capture library, and understand plan-based member limits."
+---
+
+Workspaces are shared spaces where your team can organize, view, and collaborate on captures together. Every capture added to a workspace is visible to all members according to their role, making it easy to keep a project's screenshots and recordings in one place without emailing files back and forth.
+
+## What Is a Workspace?
+
+A workspace is a separate environment within Shot that belongs to a team rather than an individual. It has its own capture library, member list, and settings. You can belong to multiple workspaces and switch between them instantly from the top navigation bar. Your personal library remains separate from any workspace you join.
+
+## Create a Workspace
+
+<Steps>
+  <Step title="Open Workspace Settings">
+    Click your workspace name in the top navigation bar, then select **Manage Workspaces**. Alternatively, go to **Settings > Workspaces**.
+  </Step>
+  <Step title="Create a New Workspace">
+    Click **New Workspace** and enter a name for your team or project.
+  </Step>
+  <Step title="Invite Your First Members">
+    Enter the email addresses of the people you want to invite (comma-separated) and assign each one a role: **Admin**, **Editor**, or **Viewer**. You can also skip this step and invite members later.
+  </Step>
+  <Step title="Confirm">
+    Click **Create Workspace**. Shot creates the workspace and sends invitation emails to each address you provided.
+  </Step>
+</Steps>
+
+<Tip>
+  Give your workspace a descriptive name that reflects its purpose, such as the project name or team department. You can rename a workspace at any time from **Settings > Workspaces**.
+</Tip>
+
+## Invite Members
+
+After creating a workspace, you can invite additional members at any time.
+
+<Steps>
+  <Step title="Go to the Members Tab">
+    Open **Settings > Workspaces**, select the workspace you want to manage, and click the **Members** tab.
+  </Step>
+  <Step title="Send Invitations">
+    Click **Invite Members**, enter one or more email addresses, select a role for each person, and click **Send Invites**. Each invitee receives an email with a link to join.
+  </Step>
+  <Step title="Resend or Cancel Invites">
+    Pending invitations appear in a separate list. Click **Resend** to send the email again or **Cancel** to revoke the invitation before it is accepted.
+  </Step>
+</Steps>
+
+## Role Permissions
+
+Every workspace member is assigned one of three roles. Choose the role that reflects the level of access each person needs.
+
+| Permission | Admin | Editor | Viewer |
+|---|---|---|---|
+| View all workspace captures | ✅ | ✅ | ✅ |
+| Take and upload captures | ✅ | ✅ | ❌ |
+| Edit and annotate captures | ✅ | ✅ | ❌ |
+| Share captures via link | ✅ | ✅ | ❌ |
+| Delete workspace captures | ✅ | ❌ | ❌ |
+| Invite and remove members | ✅ | ❌ | ❌ |
+| Change member roles | ✅ | ❌ | ❌ |
+| Manage workspace settings | ✅ | ❌ | ❌ |
+| Delete the workspace | ✅ | ❌ | ❌ |
+
+<Note>
+  Every workspace must have at least one Admin at all times. If you are the sole Admin, you must promote another member before you can change your own role or leave the workspace.
+</Note>
+
+## Switch Between Workspaces
+
+Click your current workspace name in the top navigation bar to open the workspace switcher. All workspaces you belong to are listed there. Click any workspace name to switch to it instantly — Shot loads that workspace's capture library and settings.
+
+## Shared Capture Library
+
+Every capture added while you are in a workspace context is stored in that workspace's shared library and is visible to all members according to their role. Admins and Editors can add captures; Viewers can browse and download captures but cannot add or edit them.
+
+<CardGroup cols={2}>
+  <Card title="Organized by Default" icon="folder">
+    Workspace captures are sorted by date added. Use folders and tags to create your own organizational structure.
+  </Card>
+  <Card title="Role-Gated Access" icon="lock">
+    Viewers can see and download captures but cannot edit, annotate, or share them. Only Admins and Editors have write access.
+  </Card>
+</CardGroup>
+
+## Remove a Member or Leave a Workspace
+
+<Tabs>
+  <Tab title="Remove a Member (Admin only)">
+    <Steps>
+      <Step title="Open the Members Tab">
+        Go to **Settings > Workspaces**, select the workspace, and open the **Members** tab.
+      </Step>
+      <Step title="Remove the Member">
+        Find the member in the list, click the **⋯** menu next to their name, and select **Remove from Workspace**. The member loses access immediately and their captures remain in the workspace library.
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="Leave a Workspace">
+    <Steps>
+      <Step title="Open the Members Tab">
+        Go to **Settings > Workspaces**, select the workspace, and open the **Members** tab.
+      </Step>
+      <Step title="Leave">
+        Scroll to the bottom and click **Leave Workspace**. Confirm the action in the dialog. You lose access immediately. Any captures you added remain in the workspace library.
+      </Step>
+    </Steps>
+  </Tab>
+</Tabs>
+
+<Warning>
+  If you are the sole Admin of a workspace, you cannot leave until you promote another member to Admin or delete the workspace entirely.
+</Warning>
+
+## Workspace Member Limits by Plan
+
+The number of members you can add to a single workspace depends on your current plan.
+
+| Plan | Max Members per Workspace |
+|---|---|
+| Free | 3 |
+| Pro | 10 |
+| Business | Unlimited |
+
+<Note>
+  If you reach your plan's member limit, you need to upgrade before you can send additional invitations. Visit **Settings > Billing** to view upgrade options.
+</Note>

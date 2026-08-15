@@ -1,0 +1,130 @@
+---
+title: "Taking Screenshots with Shot"
+sidebarTitle: "Screenshots"
+description: "Capture full screens, windows, or custom regions in PNG, JPEG, or WebP — then annotate and share via an instant link from the Shot toolbar."
+---
+
+Shot gives you precise control over what you capture and how you share it. Whether you need a quick full-screen grab or a pixel-perfect region of a complex UI, Shot's capture modes, toolbar, and cloud library keep the entire workflow in one place.
+
+## Capture Modes
+
+Shot offers three capture modes to match any situation. Launch them from the desktop app, the menu-bar icon, or a keyboard shortcut.
+
+<CardGroup cols={3}>
+  <Card title="Full Screen" icon="display">
+    Captures everything visible on your monitor. On multi-monitor setups, Shot prompts you to choose a display before firing.
+  </Card>
+  <Card title="Window" icon="window">
+    Click any open window to capture just that application, with a clean transparent border and drop shadow preserved.
+  </Card>
+  <Card title="Custom Region" icon="crop">
+    Drag a crosshair to define an exact rectangle. Resize the selection handles before confirming to get pixel-perfect results.
+  </Card>
+</CardGroup>
+
+## Keyboard Shortcuts
+
+Trigger any capture mode without leaving your current application using the shortcuts below.
+
+| Action | macOS | Windows |
+|---|---|---|
+| Full Screen | `Cmd` `Shift` `3` | `Ctrl` `Shift` `3` |
+| Window | `Cmd` `Shift` `4` | `Ctrl` `Shift` `4` |
+| Custom Region | `Cmd` `Shift` `5` | `Ctrl` `Shift` `5` |
+| Scrolling Screenshot | `Cmd` `Shift` `7` | `Ctrl` `Shift` `7` |
+| Delay Capture | `Cmd` `Shift` `8` | `Ctrl` `Shift` `8` |
+
+<Tip>
+  You can remap every shortcut in **Shot → Preferences → Shortcuts** if any of the defaults conflict with another app.
+</Tip>
+
+## The Capture Toolbar
+
+Immediately after a screenshot is taken, a floating toolbar appears over the preview. You have four primary actions before the capture is saved.
+
+<Steps>
+  <Step title="Copy">
+    Copies the image to your clipboard so you can paste it directly into Slack, Notion, Figma, or any other app.
+  </Step>
+  <Step title="Save">
+    Saves the capture to your Shot cloud library (and your local folder if you have that option enabled). A shareable link is generated automatically.
+  </Step>
+  <Step title="Annotate">
+    Opens the annotation editor so you can add arrows, text, blur sensitive data, and more before saving or sharing.
+  </Step>
+  <Step title="Share">
+    Uploads the capture immediately and copies the shareable link to your clipboard in one click.
+  </Step>
+</Steps>
+
+<Note>
+  The toolbar disappears after 8 seconds by default. Hover over it to keep it visible, or adjust the auto-dismiss timer in **Preferences → Capture → Toolbar timeout**.
+</Note>
+
+## Scrolling Screenshot
+
+Scrolling screenshots let you capture an entire webpage or long document in a single image — no stitching required.
+
+<Steps>
+  <Step title="Trigger the capture">
+    Press `Cmd` `Shift` `7` (macOS) or `Ctrl` `Shift` `7` (Windows), then click the browser window or document you want to capture.
+  </Step>
+  <Step title="Let Shot scroll">
+    Shot automatically scrolls from top to bottom, stitching the frames together in real time. A progress indicator shows the capture status.
+  </Step>
+  <Step title="Review the result">
+    The full-length image opens in the capture toolbar. Annotate or share it just like any other screenshot.
+  </Step>
+</Steps>
+
+<Warning>
+  Scrolling screenshots require the Shot browser extension to be installed and active. The feature does not work on browser system pages (e.g., `chrome://settings`) or pages that block programmatic scrolling.
+</Warning>
+
+## Delay Capture
+
+Use a delay to capture menus, tooltips, or hover states that disappear the moment you press a shortcut.
+
+<Steps>
+  <Step title="Open Delay Capture">
+    Press `Cmd` `Shift` `8` (macOS) or `Ctrl` `Shift` `8` (Windows), or choose **Delay Capture** from the Shot menu-bar icon.
+  </Step>
+  <Step title="Set the delay">
+    Choose a value from **1 to 10 seconds** using the slider. Shot displays a countdown in the menu bar before firing.
+  </Step>
+  <Step title="Prepare your screen">
+    Use the countdown window to open the menu, hover the element, or arrange your layout — Shot fires automatically when the timer expires.
+  </Step>
+</Steps>
+
+## Output Formats
+
+<Tabs>
+  <Tab title="PNG (Default)">
+    Lossless compression with full transparency support. Best for screenshots of UI, code, and text where crispness matters. PNG is the default for all capture modes.
+  </Tab>
+  <Tab title="JPEG">
+    Smaller file sizes at the cost of slight compression artifacts. Ideal for photographs or when you need to share a lighter file. Set JPEG quality (60–100%) in **Preferences → Capture → JPEG quality**.
+  </Tab>
+  <Tab title="WebP">
+    Modern format that produces files up to 30% smaller than PNG at comparable quality. Recommended when embedding screenshots on a website. Requires the receiving app to support WebP.
+  </Tab>
+</Tabs>
+
+Change your default format at any time in **Shot → Preferences → Capture → Output format**.
+
+## Where Captures Are Saved
+
+Every screenshot is uploaded to your **Shot cloud library** automatically, where it receives a unique shareable link. You can also configure a local backup folder.
+
+<AccordionGroup>
+  <Accordion title="Shot Cloud Library">
+    All captures appear in the Shot Library (accessible at [shot.new/library](https://shot.new/library) or via the desktop app sidebar). Captures are stored securely and linked to your account. Free plan accounts retain captures for 30 days; Pro and Team plans receive unlimited retention.
+  </Accordion>
+  <Accordion title="Local Folder">
+    To save a copy to disk, go to **Preferences → Storage → Save to local folder** and toggle the option on. Pick any folder on your machine. Local copies are saved in your chosen output format and do not expire.
+  </Accordion>
+  <Accordion title="Clipboard Only Mode">
+    If you prefer not to upload captures automatically, enable **Clipboard Only** mode in **Preferences → Storage**. Screenshots are copied to your clipboard and not uploaded unless you explicitly click **Save** or **Share** in the toolbar.
+  </Accordion>
+</AccordionGroup>

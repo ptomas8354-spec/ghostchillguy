@@ -1,0 +1,180 @@
+---
+title: "Troubleshoot Common Shot Issues"
+sidebarTitle: "Troubleshooting"
+description: "Step-by-step fixes for screen recording permissions, shortcut conflicts, sync failures, browser extension issues, broken shared links, and app crashes."
+---
+
+Most Shot issues have a straightforward fix. Work through the relevant section below to resolve the problem quickly. If none of the steps here solve your issue, contact the support team at [support@shot.new](mailto:support@shot.new) or use the in-app chat bubble.
+
+---
+
+## Screen Recording Permission Denied on macOS
+
+**Cause:** macOS requires explicit user permission before any app can record the screen. If Shot was not granted this permission during setup — or if permission was later revoked — recordings fail to start.
+
+**Solution:**
+
+<Steps>
+  <Step title="Open Privacy & Security Settings">
+    Open **System Settings** (macOS Ventura and later) or **System Preferences** (macOS Monterey and earlier) and navigate to **Privacy & Security > Screen Recording**.
+  </Step>
+  <Step title="Enable Shot">
+    Scroll through the list of apps and make sure the toggle next to **Shot** is turned **on**. If Shot does not appear in the list, click the **+** button, navigate to your Applications folder, and add Shot manually.
+  </Step>
+  <Step title="Restart Shot">
+    Quit Shot completely (right-click the menu bar icon and choose **Quit**) and relaunch it. macOS requires an app restart for permission changes to take effect.
+  </Step>
+  <Step title="Try a Recording">
+    Start a new screen recording in Shot to confirm the permission is active. If the issue persists, restart your Mac and try again.
+  </Step>
+</Steps>
+
+<Note>
+  On macOS, you may also need to grant Shot **Accessibility** permission if you use the global keyboard shortcut to trigger recordings. Find this under **Privacy & Security > Accessibility**.
+</Note>
+
+---
+
+## Screenshot Shortcut Not Working
+
+**Cause:** Another app on your system may be registered to the same keyboard shortcut, preventing Shot from capturing the key combination. This is common with macOS's built-in screenshot tools or other productivity apps.
+
+**Solution:**
+
+<Steps>
+  <Step title="Check for Shortcut Conflicts">
+    Open **System Settings** (or **System Preferences**) and go to **Keyboard > Keyboard Shortcuts**. Review the **Screenshots** and **App Shortcuts** sections for any shortcuts that overlap with the ones Shot uses.
+  </Step>
+  <Step title="Resolve the Conflict">
+    Either disable the conflicting shortcut in the system settings or change Shot's shortcut to something unique. To change Shot's shortcut, open Shot's preferences (**Shot > Preferences > Shortcuts**) and click the shortcut field to record a new key combination.
+  </Step>
+  <Step title="Verify the New Shortcut">
+    Press your new shortcut to confirm Shot responds correctly. If nothing happens, make sure Shot is running (its icon should appear in the menu bar).
+  </Step>
+</Steps>
+
+<Tip>
+  Shortcuts that include at least three modifier keys (for example, **⌘ + Shift + Option + S**) are rarely used by other apps and make excellent conflict-free choices.
+</Tip>
+
+---
+
+## Captures Not Syncing to the Cloud
+
+**Cause:** Sync failures are usually caused by a lost internet connection, an expired session, or a temporary service interruption on Shot's end.
+
+**Solution:**
+
+<Steps>
+  <Step title="Check Your Internet Connection">
+    Open a browser and load any webpage to confirm you have an active internet connection. If you are on a VPN, try disabling it temporarily, as some VPN configurations block Shot's sync traffic.
+  </Step>
+  <Step title="Verify You Are Signed In">
+    Click the Shot menu bar icon and confirm your account name and avatar are displayed. If you see **Sign In**, your session has expired — sign back in with your credentials to restore sync.
+  </Step>
+  <Step title="Force a Manual Sync">
+    In the Shot app, go to **File > Force Sync**. Shot immediately attempts to upload any locally pending captures and displays a progress indicator.
+  </Step>
+  <Step title="Check the Status Page">
+    If the problem persists, visit [status.shot.new](https://status.shot.new) to see if a service incident is affecting sync. If an incident is listed, wait for Shot's engineering team to resolve it.
+  </Step>
+</Steps>
+
+---
+
+## Browser Extension Not Capturing
+
+**Cause:** The Shot browser extension may be disabled, out of date, or blocked by a browser security setting. Corrupted browser cache data can also prevent the extension from functioning correctly.
+
+**Solution:**
+
+<Steps>
+  <Step title="Check That the Extension Is Enabled">
+    Open your browser's extensions page (Chrome: `chrome://extensions`, Firefox: `about:addons`, Edge: `edge://extensions`) and confirm that the **Shot** extension is toggled on.
+  </Step>
+  <Step title="Remove and Re-add the Extension">
+    Click **Remove** (or **Uninstall**) on the Shot extension, then reinstall it from the Chrome Web Store, Firefox Add-ons, or Edge Add-ons page. Sign back in to Shot when prompted.
+  </Step>
+  <Step title="Clear Your Browser Cache">
+    Go to your browser's settings, find **Clear Browsing Data**, select **Cached images and files**, and click **Clear Data**. Reload the page you want to capture and try again.
+  </Step>
+  <Step title="Check Site Permissions">
+    On the page you want to capture, click the Shot extension icon and make sure it has permission to access the current site. Some browsers prompt for per-site permission the first time you use an extension.
+  </Step>
+</Steps>
+
+<Warning>
+  Enterprise browsers with strict content security policies may block browser extensions entirely. Contact your IT administrator if the extension cannot be enabled in a managed browser environment.
+</Warning>
+
+---
+
+## Shared Link Showing 404
+
+**Cause:** A 404 error on a shared Shot link means the link is no longer valid. This happens when the capture has been deleted by its owner, the link was manually disabled, or an expiration date was set and has passed.
+
+**Solution:**
+
+<Steps>
+  <Step title="Ask the Sender to Check the Capture">
+    Contact the person who shared the link and ask them to verify that the capture still exists in their Shot library and that the link is still active.
+  </Step>
+  <Step title="Request a New Link">
+    If the original capture was deleted or the link expired, ask the sender to re-share the capture by opening it in Shot and generating a new link from the **Share** menu.
+  </Step>
+</Steps>
+
+<Note>
+  Shot cannot restore deleted captures on your behalf. If you are the owner and deleted a capture accidentally, contact [support@shot.new](mailto:support@shot.new) immediately — recovery may be possible within 30 days of deletion.
+</Note>
+
+---
+
+## App Crashing on Launch
+
+**Cause:** A corrupted local cache is the most common cause of Shot crashing immediately after launch. This can happen after an interrupted update, a system crash, or disk errors.
+
+**Solution:**
+
+<Steps>
+  <Step title="Clear the Shot Cache (macOS)">
+    Quit Shot if it is running. Open **Finder**, press **⌘ + Shift + G**, and navigate to:
+
+    ```
+    ~/Library/Application Support/Shot
+    ```
+
+    Move the entire **Shot** folder to the Trash, then empty the Trash.
+  </Step>
+  <Step title="Clear the Shot Cache (Windows)">
+    Press **Win + R**, type `%AppData%\Shot`, and press Enter. Delete the contents of the **Shot** folder. Do not delete the folder itself.
+  </Step>
+  <Step title="Relaunch Shot">
+    Open Shot normally. It recreates the cache directory on first launch and prompts you to sign in again. Your captures are stored in the cloud and reappear automatically after sign-in.
+  </Step>
+  <Step title="Reinstall if the Issue Persists">
+    If Shot still crashes after clearing the cache, download the latest installer from [shot.new/download](https://shot.new/download), uninstall the current version, and run the fresh installer.
+  </Step>
+</Steps>
+
+<Tip>
+  Before reinstalling, check **Console.app** (macOS) or **Event Viewer** (Windows) for crash logs that begin with "Shot". Sharing these logs with support helps the team diagnose the issue faster.
+</Tip>
+
+---
+
+## Contacting Support
+
+If the steps above do not resolve your issue, the Shot support team is ready to help.
+
+<CardGroup cols={3}>
+  <Card title="Email Support" icon="envelope">
+    Send a detailed description of your issue to [support@shot.new](mailto:support@shot.new). Include your operating system, Shot version, and any steps you have already tried.
+  </Card>
+  <Card title="In-App Chat" icon="message">
+    Click the **chat bubble icon** in the bottom-right corner of the Shot dashboard or desktop app to start a live chat with the support team during business hours.
+  </Card>
+  <Card title="Status Page" icon="signal">
+    Check [status.shot.new](https://status.shot.new) for real-time updates on service health, ongoing incidents, and scheduled maintenance windows.
+  </Card>
+</CardGroup>

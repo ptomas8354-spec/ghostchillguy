@@ -1,0 +1,115 @@
+---
+title: "Shot REST API Overview and Getting Started"
+sidebarTitle: "Overview"
+description: "Learn how to use the Shot REST API to programmatically create captures, manage recordings, generate share links, and configure webhooks."
+---
+
+The Shot REST API gives you full programmatic control over your screenshot and screen recording workflow. You can trigger captures from any URL, upload and manage recordings, generate shareable links with custom visibility settings, and wire up webhooks so your systems react in real time to events. Every feature available in the Shot dashboard is also available through the API, making it straightforward to embed Shot into CI pipelines, design review tools, support workflows, or any custom integration.
+
+## Base URL
+
+All API requests are made over HTTPS to the following base URL:
+
+```
+https://api.shot.new/v1
+```
+
+<Note>
+  HTTP requests are not supported. All traffic must use HTTPS to ensure your API
+  key and payload data remain secure in transit.
+</Note>
+
+## Response Format
+
+Every response body is JSON. Successful requests return the relevant resource object or array. List endpoints wrap results in a standard envelope that includes pagination metadata:
+
+```json
+{
+  "data": [...],
+  "meta": {
+    "total": 248,
+    "page": 1,
+    "per_page": 20,
+    "next_cursor": "cur_01hxyz"
+  }
+}
+```
+
+## Error Format
+
+When a request fails, the response body contains a single `error` object so you can handle failures consistently across every endpoint:
+
+```json
+{
+  "error": {
+    "code": "invalid_parameter",
+    "message": "The 'url' field is required when mode is 'viewport'."
+  }
+}
+```
+
+## HTTP Status Codes
+
+Shot uses standard HTTP status codes. The table below lists every code you may encounter:
+
+| Code | Meaning |
+|------|---------|
+| `200` | Request succeeded |
+| `201` | Resource created successfully |
+| `400` | Bad request — check your request body or query parameters |
+| `401` | Unauthorized — your API key is missing or invalid |
+| `403` | Forbidden — your API key lacks the required scope |
+| `404` | Not found — the requested resource does not exist |
+| `429` | Too many requests — you have exceeded your rate limit |
+| `500` | Internal server error — something went wrong on Shot's side |
+
+## Rate Limits
+
+Rate limits are applied per API key and reset every minute. Your current plan determines the limit:
+
+| Plan | Requests per minute |
+|------|-------------------|
+| Free | 100 |
+| Pro | 500 |
+| Business | 2,000 |
+
+When you exceed the limit, Shot returns a `429` response. The `Retry-After` header tells you how many seconds to wait before retrying.
+
+<Warning>
+  Requests that receive a `429` response still count against your quota for the
+  current window. Implement exponential backoff rather than tight retry loops to
+  avoid compounding the problem.
+</Warning>
+
+## Pagination
+
+All list endpoints support cursor-based and page-based pagination through the `page` and `per_page` query parameters. Use the `next_cursor` value from `meta` to fetch the following page efficiently on large datasets.
+
+## Authentication
+
+All requests require a Bearer token in the `Authorization` header. See [Authentication](/api/authentication) for instructions on creating and managing API keys.
+
+## Explore the API
+
+<CardGroup cols={2}>
+  <Card title="Authentication" icon="key" href="/api/authentication">
+    Generate API keys, understand token scopes, and learn security best
+    practices for keeping your credentials safe.
+  </Card>
+  <Card title="Captures" icon="camera" href="/api/captures">
+    Create screenshots from any URL, list your capture library, and delete
+    captures you no longer need.
+  </Card>
+  <Card title="Recordings" icon="video" href="/api/recordings">
+    Initiate recording sessions, upload video files via pre-signed URLs, and
+    track processing status.
+  </Card>
+  <Card title="Shares" icon="share" href="/api/shares">
+    Generate public, workspace, or password-protected share links with optional
+    expiry dates and view limits.
+  </Card>
+  <Card title="Webhooks" icon="webhook" href="/api/webhooks">
+    Register HTTPS endpoints to receive real-time event notifications and verify
+    payloads with HMAC-SHA256 signatures.
+  </Card>
+</CardGroup>

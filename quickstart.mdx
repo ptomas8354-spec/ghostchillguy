@@ -1,47 +1,100 @@
 ---
-title: "Quickstart"
-description: "Begin with a guide on the fastest path to a successful outcome"
+title: "Get Started with Shot in Under 5 Minutes"
+sidebarTitle: "Quickstart"
+description: "Create your Shot account, take your first screenshot, annotate it, and share an instant link — all in five minutes or less."
 ---
 
-Describe how someone begins using your product. What is the first thing they need to do? Are there any prerequisites?
-
-A quickstart should take someone from zero to using your product. They'll get a quick win and a sense of what they can accomplish.
-
-## Prerequisites
-
-Before you begin, you must have:
-
-- Requirement one (for example, Node.js 18+, a free account, an API key)
-- Requirement two (for example, a compatible device, a compatible browser, a compatible operating system)
-
-## Get started
+This guide walks you through everything you need to go from zero to your first shared screenshot. By the end, you'll have a Shot account, the desktop app or browser extension installed, and a shareable link copied to your clipboard. If you want to go further, there's also an optional step showing how to make your first API call.
 
 <Steps>
-  <Step title="Install">
-    Describe how to install your product or sign up.
 
-    ```bash
-    npm install your-package
-    ```
-  </Step>
-  <Step title="Configure">
-    Describe any setup or configuration needed before first use.
+  <Step title="Create Your Shot Account">
+    Go to [shot.new/signup](https://shot.new/signup) and sign up with your email address or an existing Google or GitHub account. Shot will send you a confirmation email if you register with an email address — click the link inside to verify and activate your account.
 
-    ```bash
-    your-cli init
-    ```
+    <Note>
+      If your team already has a Shot workspace, ask your workspace admin to send you an invite link instead. Joining through an invite automatically connects you to the right workspace.
+    </Note>
   </Step>
-  <Step title="Run it">
-    Show the first thing a user does to see it working.
 
-    ```bash
-    your-cli start
-    ```
+  <Step title="Install the Desktop App or Browser Extension">
+    You can capture screenshots from either the Shot desktop app or the browser extension. Install whichever fits your workflow — or install both.
+
+    - **Desktop app** — gives you system-wide screenshot and screen recording capabilities, including capturing apps outside the browser. See the full [Installation guide](/installation) for step-by-step instructions.
+    - **Browser extension** — lets you capture any browser tab instantly from the Chrome or Firefox toolbar. Available on the [Chrome Web Store](https://chrome.google.com/webstore) and [Firefox Add-ons](https://addons.mozilla.org).
+
+    <Tip>
+      The desktop app is the better choice if you regularly capture non-browser windows like terminals, design tools, or video calls.
+    </Tip>
   </Step>
+
+  <Step title="Take Your First Screenshot">
+    Once the desktop app is running, use the global keyboard shortcut to open the capture UI from anywhere on your system — no need to click into the Shot window first.
+
+    <Tabs>
+      <Tab title="macOS">
+        Press **Cmd + Shift + 5** to open the Shot capture toolbar. Click and drag to select a region, or click a window to capture it in full. Release to confirm your selection and Shot will capture immediately.
+      </Tab>
+      <Tab title="Windows">
+        Press **Ctrl + Shift + 5** to open the Shot capture toolbar. Click and drag to select a region, or click a window to capture it in full. Release to confirm your selection and Shot will capture immediately.
+      </Tab>
+    </Tabs>
+
+    <Note>
+      If you're using the browser extension instead of the desktop app, click the Shot icon in your browser toolbar and then choose **Capture Tab**, **Capture Region**, or **Capture Full Page**.
+    </Note>
+  </Step>
+
+  <Step title="Annotate Your Screenshot">
+    As soon as Shot captures your screenshot, an annotation toolbar appears along the bottom of the preview window. Use it to communicate exactly what you want to highlight:
+
+    - **Arrow** — draw directional arrows to point at specific elements.
+    - **Text** — add labels or callouts anywhere on the image.
+    - **Highlight** — draw a colored box around an area to draw attention to it.
+    - **Blur** — drag over any region to obscure sensitive information before sharing.
+    - **Shapes** — insert rectangles, circles, or lines for structured markup.
+
+    All annotations are non-destructive — you can select, move, or delete any annotation before you share. When you're happy with your annotations, click **Done**.
+  </Step>
+
+  <Step title="Copy and Share Your Link">
+    The moment you click **Done**, Shot uploads your annotated screenshot and generates a unique shareable link. The link is copied to your clipboard automatically.
+
+    Paste it anywhere — a Slack message, a GitHub issue, an email, a Notion page — and anyone with the link can view the screenshot in their browser without creating a Shot account.
+
+    <Tip>
+      You can control link visibility (public, unlisted, or workspace-only) in **Settings → Sharing Defaults** before you capture, or on a per-capture basis from the capture detail page.
+    </Tip>
+  </Step>
+
+  <Step title="Make Your First API Call (Optional)">
+    If you want to integrate Shot into a script, CI pipeline, or application, the REST API is your starting point. First, generate an API token in **Settings → API → New Token**, then make a request to list your recent captures:
+
+    <CodeGroup>
+      ```bash cURL
+      curl https://api.shot.new/v1/captures \
+        -H "Authorization: Bearer <token>"
+      ```
+
+      ```bash cURL (Windows PowerShell)
+      curl.exe -Uri "https://api.shot.new/v1/captures" `
+        -Headers @{ "Authorization" = "Bearer <token>" }
+      ```
+    </CodeGroup>
+
+    A successful response returns a paginated JSON array of your captures, each including the capture ID, creation timestamp, dimensions, and shareable URL. Head to the [API Reference](/api/introduction) for the full endpoint catalog.
+
+    <Warning>
+      Keep your API token secret. Never commit it to source control or expose it in client-side code. Rotate a compromised token immediately in **Settings → API**.
+    </Warning>
+  </Step>
+
 </Steps>
 
-<Tip>
-  Give people a way to get help. This could be a link to a support page, a chat with a customer support agent, or a forum for your product.
+## What's Next?
 
-  Example: Need help? Reach out to us at [support@yourcompany.com](mailto:support@yourcompany.com).
-</Tip>
+You've taken your first screenshot, annotated it, and shared the link. Here are a few good places to explore from here:
+
+- [Core Features](/features/screenshots) — learn about region capture, scrolling screenshots, and recording options.
+- [Annotation Tools](/features/annotations) — go deeper on every annotation type and the markup workflow.
+- [Team Workspaces](/account/workspaces) — organize captures and collaborate with your team.
+- [API Reference](/api/introduction) — build Shot into your own tools and automations.

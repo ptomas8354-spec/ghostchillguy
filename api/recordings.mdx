@@ -1,0 +1,265 @@
+---
+title: "REST API Endpoints for Screen Recordings"
+sidebarTitle: "Recordings"
+description: "List and initiate screen recording sessions via the Shot REST API. Upload video files with pre-signed URLs and track processing status through to completion."
+---
+
+Recordings let you store and share screen capture video alongside your screenshots. When you create a recording through the API, Shot provisions a session and returns a pre-signed `upload_url` you can use to push the video file directly to Shot's storage. Once the upload is complete, Shot processes the video (transcoding, thumbnail generation) and transitions the recording's `status` to `"ready"`. You can poll the recording's status or set up a [webhook](/api/webhooks) on the `recording.ready` event to be notified when processing finishes.
+
+<Note>
+  Free plan accounts are limited to recordings of up to **300 seconds**. Pro and
+  Business plans support recordings of unlimited duration.
+</Note>
+
+---
+
+## List Recordings
+
+<Tabs>
+  <Tab title="Endpoint">
+    ```
+    GET /v1/recordings
+    ```
+
+    Returns a paginated list of all recordings for the authenticated user, ordered by `created_at` descending.
+
+    ### Query Parameters
+
+    <ParamField query="page" type="integer">
+      The page number to return. Defaults to `1`.
+    </ParamField>
+
+    <ParamField query="per_page" type="integer">
+      Number of recordings to return per page. Defaults to `20`. Maximum is `100`.
+    </ParamField>
+
+    <ParamField query="workspace_id" type="string">
+      Filter results to recordings that belong to the specified workspace. Omit to return recordings across all workspaces.
+    </ParamField>
+  </Tab>
+  <Tab title="Response">
+    Returns a `data` array of [recording objects](#recording-object) and a `meta` pagination object.
+
+    ```json
+    {
+      "data": [
+        {
+          "id": "rec_01hxyz",
+          "format": "mp4",
+          "quality": "1080p",
+          "duration": 45,
+          "file_size": 12582912,
+          "status": "ready",
+          "created_at": "2024-06-01T14:00:00Z",
+          "share_url": "https://shot.new/s/ghi789",
+          "upload_url": null,
+          "workspace_id": "ws_01abc"
+        }
+      ],
+      "meta": {
+        "total": 12,
+        "page": 1,
+        "per_page": 20,
+        "next_cursor": null
+      }
+    }
+    ```
+  </Tab>
+</Tabs>
+
+<CodeGroup>
+
+```bash curl
+curl "https://api.shot.new/v1/recordings?page=1&per_page=20" \
+  -H "Authorization: Bearer sk_live_xxxxxxxxxxxx"
+```
+
+```javascript JavaScript
+const response = await fetch(
+  "https://api.shot.new/v1/recordings?page=1&per_page=20",
+  {
+    headers: {
+      Authorization: "Bearer sk_live_xxxxxxxxxxxx",
+    },
+  }
+);
+
+const { data, meta } = await response.json();
+console.log(`Fetched ${data.length} of ${meta.total} recordings`);
+```
+
+</CodeGroup>
+
+---
+
+## Create a Recording
+
+<Tabs>
+  <Tab title="Endpoint">
+    ```
+    POST /v1/recordings
+    ```
+
+    Initiates a new recording session. Shot creates a recording object in `"pending"` status and returns a pre-signed `upload_url`. You then upload your video file directly to that URL using an HTTP `PUT` request. Shot begins processing as soon as the upload completes.
+
+    ### Body Parameters
+
+    <ParamField body="duration" type="integer">
+      The intended duration of the recording in seconds. Free plan accounts are capped at `300`. This value is informational at creation time; the actual duration is determined from the uploaded file.
+    </ParamField>
+
+    <ParamField body="format" type="string">
+      The file format of the recording: `"mp4"` or `"gif"`. Defaults to `"mp4"`.
+    </ParamField>
+
+    <ParamField body="quality" type="string">
+      The target playback quality: `"720p"`, `"1080p"`, or `"4k"`. Defaults to `"1080p"`.
+    </ParamField>
+  </Tab>
+  <Tab title="Response">
+    Returns `201 Created` and the new [recording object](#recording-object), including a short-lived `upload_url`.
+
+    ```json
+    {
+      "id": "rec_02iabc",
+      "format": "mp4",
+      "quality": "1080p",
+      "duration": null,
+      "file_size": null,
+      "status": "pending",
+      "created_at": "2024-06-01T14:10:00Z",
+      "share_url": null,
+      "upload_url": "https://storage.shot.new/upload/rec_02iabc?token=eyJ...",
+      "workspace_id": "ws_01abc"
+    }
+    ```
+  </Tab>
+</Tabs>
+
+<CodeGroup>
+
+```bash curl
+# Step 1 — create the recording session
+curl -X POST https://api.shot.new/v1/recordings \
+  -H "Authorization: Bearer sk_live_xxxxxxxxxxxx" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "duration": 60,
+    "format": "mp4",
+    "quality": "1080p"
+  }'
+
+# Step 2 — upload the video file to the pre-signed URL
+curl -X PUT "https://storage.shot.new/upload/rec_02iabc?token=eyJ..." \
+  -H "Content-Type: video/mp4" \
+  --data-binary @/path/to/recording.mp4
+```
+
+```javascript JavaScript
+// Step 1 — create the recording session
+const createResponse = await fetch("https://api.shot.new/v1/recordings", {
+  method: "POST",
+  headers: {
+    Authorization: "Bearer sk_live_xxxxxxxxxxxx",
+    "Content-Type": "application/json",
+  },
+  body: JSON.stringify({
+    duration: 60,
+    format: "mp4",
+    quality: "1080p",
+  }),
+});
+
+const recording = await createResponse.json();
+console.log("Recording created:", recording.id);
+
+// Step 2 — upload the video file to the pre-signed URL
+const fileBuffer = await fs.promises.readFile("/path/to/recording.mp4");
+
+await fetch(recording.upload_url, {
+  method: "PUT",
+  headers: { "Content-Type": "video/mp4" },
+  body: fileBuffer,
+});
+
+console.log("Upload complete — Shot is now processing the recording");
+```
+
+</CodeGroup>
+
+<Note>
+  The `upload_url` is a pre-signed URL that expires after **15 minutes**. Start
+  your upload promptly after creating the recording session. If it expires,
+  create a new recording session and try again.
+</Note>
+
+---
+
+## Recording Object
+
+All endpoints that return a recording use this common shape.
+
+<ResponseField name="id" type="string">
+  Unique identifier for the recording, prefixed with `rec_`.
+</ResponseField>
+
+<ResponseField name="format" type="string">
+  The file format of the recording: `"mp4"` or `"gif"`.
+</ResponseField>
+
+<ResponseField name="quality" type="string">
+  The playback quality of the recording: `"720p"`, `"1080p"`, or `"4k"`.
+</ResponseField>
+
+<ResponseField name="duration" type="integer | null">
+  Duration of the recording in seconds, populated once processing completes.
+  `null` while the recording is `"pending"` or `"processing"`.
+</ResponseField>
+
+<ResponseField name="file_size" type="integer | null">
+  Size of the recording file in bytes, populated once processing completes.
+  `null` while the recording is `"pending"` or `"processing"`.
+</ResponseField>
+
+<ResponseField name="status" type="string">
+  Current lifecycle status of the recording.
+
+  <Expandable title="Possible status values">
+    <ResponseField name="pending" type="string">
+      The recording session has been created but the video file has not yet
+      been uploaded.
+    </ResponseField>
+    <ResponseField name="processing" type="string">
+      Shot has received the uploaded file and is transcoding and generating
+      thumbnails.
+    </ResponseField>
+    <ResponseField name="ready" type="string">
+      Processing is complete. The recording is available for playback and
+      sharing.
+    </ResponseField>
+    <ResponseField name="failed" type="string">
+      Processing failed. Check the `error` field on the object (if present)
+      for a reason, or contact support.
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
+<ResponseField name="created_at" type="string">
+  ISO 8601 timestamp indicating when the recording session was created.
+</ResponseField>
+
+<ResponseField name="share_url" type="string | null">
+  The public share URL for this recording, if one has been generated. `null`
+  until you create a share via [POST /v1/shares](/api/shares).
+</ResponseField>
+
+<ResponseField name="upload_url" type="string | null">
+  Pre-signed URL to upload the video file. Only present immediately after
+  creating the recording, and expires after 15 minutes. `null` for existing
+  recordings retrieved via GET.
+</ResponseField>
+
+<ResponseField name="workspace_id" type="string | null">
+  The ID of the workspace this recording belongs to. `null` for recordings in
+  your personal workspace.
+</ResponseField>

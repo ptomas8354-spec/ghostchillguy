@@ -1,0 +1,116 @@
+---
+title: "Shot Plans, Billing, and Usage Management"
+sidebarTitle: "Billing"
+description: "Compare Shot's Free, Pro, and Business plans, upgrade or cancel your subscription, manage payment methods, and monitor your storage and recording usage."
+---
+
+Shot offers three plans designed to fit individuals, growing teams, and large organizations. You manage everything related to your subscription — upgrades, payment methods, invoices, and cancellations — from **Settings > Billing**.
+
+## Plan Comparison
+
+Choose the plan that matches your storage needs, recording length requirements, and team size.
+
+| Feature | Free | Pro | Business |
+|---|---|---|---|
+| **Price** | $0 | $12 / month | $29 / seat / month |
+| **Storage** | 5 GB | 50 GB | Unlimited |
+| **Max recording length** | 5 minutes | Unlimited | Unlimited |
+| **Workspace members** | 3 | 10 | Unlimited |
+| **Custom domains** | ❌ | ❌ | ✅ |
+| **SSO (SAML / OIDC)** | ❌ | ❌ | ✅ |
+| **Priority support** | ❌ | ❌ | ✅ |
+| **API access** | ✅ | ✅ | ✅ |
+
+<Note>
+  All plans include core screenshot and screen recording features, shareable links, annotation tools, and access to the Shot REST API.
+</Note>
+
+## Upgrade Your Plan
+
+<Steps>
+  <Step title="Open Billing Settings">
+    Click your avatar in the top-right corner and go to **Settings > Billing**.
+  </Step>
+  <Step title="Click Upgrade">
+    Under the **Plan** section, click **Upgrade**. The upgrade modal displays a side-by-side comparison of the available plans.
+  </Step>
+  <Step title="Select a Plan">
+    Click **Choose Pro** or **Choose Business** depending on your needs. For Business, enter the number of seats you require.
+  </Step>
+  <Step title="Enter Payment Details">
+    Enter your credit or debit card information and click **Confirm Upgrade**. Your new plan activates immediately, and Shot prorates any remaining credit from your current billing period.
+  </Step>
+</Steps>
+
+<Tip>
+  Switch to annual billing during the upgrade flow to save 20% compared to paying month-to-month. You can also switch an existing subscription to annual at any time from **Settings > Billing**.
+</Tip>
+
+## Manage Payment Methods
+
+<Steps>
+  <Step title="Go to Payment Methods">
+    In **Settings > Billing**, scroll to the **Payment Methods** section.
+  </Step>
+  <Step title="Add a Card">
+    Click **Add Payment Method**, enter your card details, and click **Save**. Shot stores card information securely via Stripe and never holds raw card numbers on its own servers.
+  </Step>
+  <Step title="Set a Default Card">
+    If you have multiple cards on file, click **Make Default** next to the card you want Shot to charge at the next billing cycle.
+  </Step>
+  <Step title="Remove a Card">
+    Click **Remove** next to any card you no longer need. You cannot remove your only payment method while on a paid plan.
+  </Step>
+</Steps>
+
+### View and Download Invoices
+
+Every invoice Shot has generated for your account is listed under the **Invoices** section in **Settings > Billing**. Click **Download** next to any invoice to save a PDF copy for your records.
+
+## Annual vs. Monthly Billing
+
+<CardGroup cols={2}>
+  <Card title="Monthly Billing" icon="calendar">
+    Pay each month and retain the flexibility to cancel or change plans at any time. Your plan renews on the same date each month.
+  </Card>
+  <Card title="Annual Billing" icon="piggy-bank">
+    Pay once per year and save **20%** compared to the monthly rate. The full annual amount is charged upfront and is non-refundable after the first 14 days.
+  </Card>
+</CardGroup>
+
+To switch between billing cycles, go to **Settings > Billing**, click **Change Billing Cycle**, select **Monthly** or **Annual**, and confirm. If you switch to annual mid-cycle, Shot applies a prorated credit for the remaining days on your monthly plan.
+
+## Cancel Your Plan
+
+<Steps>
+  <Step title="Open Billing Settings">
+    Go to **Settings > Billing** and scroll to the **Plan** section.
+  </Step>
+  <Step title="Cancel Subscription">
+    Click **Cancel Plan** and follow the prompts. Shot asks for an optional cancellation reason to help improve the product.
+  </Step>
+  <Step title="Confirm Cancellation">
+    Click **Confirm Cancellation**. Your paid plan remains active until the end of the current billing cycle, after which your account automatically downgrades to the Free plan.
+  </Step>
+</Steps>
+
+<Warning>
+  After downgrading to Free, captures that exceed the 5 GB Free storage limit are retained for **90 days**. If you do not upgrade again within that window, Shot permanently deletes the excess captures. Download anything you need to keep before the 90-day period ends.
+</Warning>
+
+## Monitor Your Usage
+
+Shot displays a real-time usage meter in **Settings > Billing** so you always know how much of your plan allowance you have consumed.
+
+<CardGroup cols={2}>
+  <Card title="Storage Used" icon="hard-drive">
+    Shows your current storage consumption as a percentage of your plan limit (for example, 12.3 GB of 50 GB on Pro). Click **View Breakdown** to see usage by capture type.
+  </Card>
+  <Card title="Recording Minutes" icon="circle-play">
+    Available on Free plans only. Tracks how many minutes of recording you have used against the 5-minute per-recording cap. Pro and Business plans have no recording length limit.
+  </Card>
+</CardGroup>
+
+<Note>
+  Storage usage updates within a few minutes of uploading or deleting a capture. If the meter seems out of date, refresh the **Settings > Billing** page.
+</Note>

@@ -1,0 +1,144 @@
+---
+title: "Record Your Screen and Share Instantly with Shot"
+sidebarTitle: "Screen Recording"
+description: "Record your entire screen, a window, or a region in up to 4K with audio and webcam overlay, then share via an auto-generated link the moment you stop."
+---
+
+Shot's screen recorder is built for speed: press a shortcut, record what you need, and get a shareable link the instant you stop. There's no export queue, no manual upload step, and no separate app to open — everything happens inside Shot.
+
+## Starting a Recording
+
+You can launch a new recording from the desktop app, the menu-bar icon, or the global keyboard shortcut. Shot supports three recording scopes, matching the capture modes available for screenshots.
+
+<CardGroup cols={3}>
+  <Card title="Entire Screen" icon="display">
+    Records all content on a chosen display. On multi-monitor setups, Shot asks you to select a display before the countdown begins.
+  </Card>
+  <Card title="Window" icon="window">
+    Click any open window to record only that application. Window recordings automatically crop to the window boundary even if you move or resize it.
+  </Card>
+  <Card title="Custom Region" icon="crop">
+    Drag to define a fixed rectangle on screen. Shot records only that region for the full duration of the capture.
+  </Card>
+</CardGroup>
+
+## Keyboard Shortcut
+
+| Action | macOS | Windows |
+|---|---|---|
+| Start / Stop Recording | `Cmd` `Shift` `6` | `Ctrl` `Shift` `6` |
+
+Press the shortcut once to start and again to stop. A red recording indicator appears in the menu bar while a recording is in progress so you always know when Shot is capturing.
+
+<Tip>
+  You can pause a recording mid-session by clicking the menu-bar indicator and choosing **Pause**. Paused segments are stitched together seamlessly in the final file.
+</Tip>
+
+## Audio Options
+
+Shot gives you full control over what audio is captured alongside your recording.
+
+<Tabs>
+  <Tab title="Silent">
+    No audio is recorded. Use this for clean product demos or when recording in a noisy environment where you plan to add a voiceover in post.
+  </Tab>
+  <Tab title="Microphone">
+    Captures audio from your selected input device. Choose your microphone in **Preferences → Recording → Microphone** or from the pre-recording setup panel.
+  </Tab>
+  <Tab title="System Audio">
+    Records sounds played by your computer — music, notifications, video audio — without capturing your voice. 
+    
+    <Note>
+      On macOS, system audio capture requires the Shot Audio Driver, which is installed automatically the first time you select this option. You may be prompted to approve it in **System Settings → Privacy & Security**.
+    </Note>
+  </Tab>
+  <Tab title="Microphone + System Audio">
+    Captures both your voice and all computer audio simultaneously. Ideal for tutorials, walkthroughs, and anything where commentary and on-screen sound both matter.
+  </Tab>
+</Tabs>
+
+## Camera Overlay (Picture-in-Picture)
+
+Turn on the camera overlay to add a floating webcam feed to your recording — useful for presentations, tutorials, or any time you want to show your face alongside the screen.
+
+<Steps>
+  <Step title="Enable the overlay">
+    In the pre-recording setup panel, toggle **Camera overlay** on. Shot uses your default camera by default; switch devices from the dropdown if you have multiple cameras connected.
+  </Step>
+  <Step title="Choose a size and position">
+    Select **Small**, **Medium**, or **Large** for the overlay size. Drag the preview bubble to any corner of the recording area before you start.
+  </Step>
+  <Step title="Apply a shape">
+    Choose between a **Circle** or **Rounded Rectangle** overlay shape. Both options apply a clean mask to the webcam feed automatically.
+  </Step>
+  <Step title="Record">
+    Start your recording. The camera overlay appears at the position and size you set for the entire session. You can reposition it in the annotation editor after recording.
+  </Step>
+</Steps>
+
+## Recording Quality
+
+<Tabs>
+  <Tab title="720p">
+    1280 × 720 pixels. Produces small file sizes suitable for quick screen shares, GIF exports, or embedding in documentation. Recommended for recordings of text-heavy interfaces.
+  </Tab>
+  <Tab title="1080p (Default)">
+    1920 × 1080 pixels. The best balance of clarity and file size for most use cases. Shot defaults to 1080p for all new recordings.
+  </Tab>
+  <Tab title="4K">
+    3840 × 2160 pixels. Maximum detail for high-resolution displays or professional content. 4K recording is available on Pro and Team plans only.
+
+    <Warning>
+      4K recordings produce significantly larger files. Ensure you have sufficient disk space if you also save recordings locally.
+    </Warning>
+  </Tab>
+</Tabs>
+
+Change your default quality in **Shot → Preferences → Recording → Default quality**.
+
+## Output Formats
+
+<CardGroup cols={2}>
+  <Card title="MP4" icon="film">
+    The default output format. MP4 files use H.264 encoding for broad compatibility across operating systems, browsers, and video players. Ideal for full recordings with audio.
+  </Card>
+  <Card title="GIF" icon="image">
+    Automatically converts your recording to an animated GIF — no third-party tool required. GIFs are capped at 30 seconds and 720p to keep file sizes manageable. Perfect for embedding short demos in READMEs or issue trackers.
+  </Card>
+</CardGroup>
+
+Select your preferred format in the pre-recording setup panel or change the default in **Preferences → Recording → Output format**.
+
+## Plan Limits
+
+The maximum recording length depends on your Shot plan.
+
+| Plan | Max Recording Length |
+|---|---|
+| Free | 5 minutes |
+| Pro | Unlimited |
+| Team | Unlimited |
+
+<Note>
+  If you reach the 5-minute limit on the Free plan, Shot stops the recording automatically, uploads what was captured, and notifies you. Upgrade to Pro or Team to remove the time cap.
+</Note>
+
+## Auto-Upload and Instant Sharing
+
+When you stop a recording, Shot immediately begins uploading the file to your Shot library in the background. You do not need to wait for the upload to finish to get your link.
+
+<Steps>
+  <Step title="Stop the recording">
+    Press `Cmd` `Shift` `6` (macOS) or `Ctrl` `Shift` `6` (Windows), or click **Stop** in the menu-bar indicator.
+  </Step>
+  <Step title="Link is copied automatically">
+    Shot copies the shareable link to your clipboard the moment the recording stops. Paste it anywhere — the recipient sees a loading indicator while the upload completes, then the video plays automatically.
+  </Step>
+  <Step title="Find the recording in your library">
+    The finished recording appears in your Shot library at [shot.new/library](https://shot.new/library). From there you can rename it, adjust link settings, add it to a collection, or download the original file.
+  </Step>
+</Steps>
+
+<Tip>
+  Need to trim the recording or draw on it before sharing? Open the capture in the Shot library, click **Edit**, and use the built-in trim handles and annotation overlay before publishing the link.
+</Tip>

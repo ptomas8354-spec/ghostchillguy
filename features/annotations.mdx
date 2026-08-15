@@ -1,0 +1,129 @@
+---
+title: "Annotate Screenshots and Recordings in Shot"
+sidebarTitle: "Annotations"
+description: "Add arrows, text, shapes, blur, and step numbers to any screenshot or recording using Shot's built-in annotation editor — no external editor needed."
+---
+
+Shot's annotation editor opens directly after a capture or from any item in your library, so you can mark up screenshots and recordings without switching apps. Every tool is non-destructive until you save, giving you full freedom to experiment before publishing.
+
+## Opening the Annotation Editor
+
+You can reach the editor in two ways:
+
+- **Immediately after a capture** — click **Annotate** in the capture toolbar that appears after every screenshot or recording.
+- **From the Shot library** — open any existing capture at [shot.new/library](https://shot.new/library), then click the **Edit** (pencil) icon in the top-right corner.
+
+## Annotation Toolbar Overview
+
+The annotation toolbar runs along the top of the editor. Each icon activates a tool; the color picker and thickness slider on the right apply to the currently selected tool.
+
+<CardGroup cols={4}>
+  <Card title="Arrow" icon="arrow-right">
+    Draw straight arrows to point at specific elements. Drag from tail to head. Hold `Shift` to snap to 45° increments.
+  </Card>
+  <Card title="Text" icon="text">
+    Click anywhere on the canvas to place a text label. Supports font size, bold, and color adjustments.
+  </Card>
+  <Card title="Rectangle" icon="square">
+    Draw rectangles to highlight or frame a region. Fill can be set to solid, transparent, or a custom opacity.
+  </Card>
+  <Card title="Circle / Ellipse" icon="circle">
+    Draw circles or ellipses to call out rounded elements. Hold `Shift` while dragging to constrain to a perfect circle.
+  </Card>
+  <Card title="Freehand Draw" icon="pen">
+    Sketch freely over the capture. Ideal for quick diagrams or marking a path of interaction.
+  </Card>
+  <Card title="Blur / Redact" icon="eye-slash">
+    Drag to cover any region with a pixelated blur. Use this to redact passwords, emails, personal data, or any sensitive content before sharing.
+  </Card>
+  <Card title="Highlight" icon="highlighter">
+    Apply a semi-transparent color band over text or UI elements, mimicking a highlighter pen.
+  </Card>
+  <Card title="Step Numbers" icon="list-ol">
+    Place numbered circular markers on the canvas in sequence. Each click adds the next number automatically, making it easy to annotate multi-step processes.
+  </Card>
+</CardGroup>
+
+## Keyboard Shortcuts
+
+Use these shortcuts to switch between tools and perform common actions without reaching for the toolbar.
+
+| Tool / Action | macOS | Windows |
+|---|---|---|
+| Arrow | `A` | `A` |
+| Text | `T` | `T` |
+| Rectangle | `R` | `R` |
+| Circle / Ellipse | `C` | `C` |
+| Freehand Draw | `F` | `F` |
+| Blur / Redact | `B` | `B` |
+| Highlight | `H` | `H` |
+| Step Numbers | `N` | `N` |
+| Undo | `Cmd` `Z` | `Ctrl` `Z` |
+| Redo | `Cmd` `Shift` `Z` | `Ctrl` `Shift` `Z` |
+| Delete selected | `Delete` / `Backspace` | `Delete` / `Backspace` |
+| Select all | `Cmd` `A` | `Ctrl` `A` |
+| Deselect | `Escape` | `Escape` |
+
+## Color and Thickness Controls
+
+Every drawing tool (Arrow, Rectangle, Circle, Freehand Draw, Highlight, Step Numbers) exposes two controls on the right side of the toolbar:
+
+<Steps>
+  <Step title="Color picker">
+    Click the color swatch to open the color picker. Choose from the preset palette, enter a hex value, or use the eyedropper to sample any color visible on screen.
+  </Step>
+  <Step title="Thickness slider">
+    Drag the slider to adjust stroke width from 1 px (hairline) to 20 px (thick). The preview updates in real time as you drag.
+  </Step>
+</Steps>
+
+<Tip>
+  Shot remembers the last color and thickness you used for each tool independently. Switch tools freely without losing your preferred settings.
+</Tip>
+
+## Undo and Redo
+
+Every annotation action is tracked in a full undo history for the current editing session. Press `Cmd` `Z` (macOS) or `Ctrl` `Z` (Windows) to step backwards through your changes, and `Cmd` `Shift` `Z` / `Ctrl` `Shift` `Z` to redo. The history is unlimited within a session but is cleared once you save and close the editor.
+
+<Note>
+  Saving a capture does not lock annotations. You can re-open any saved capture from the library and continue editing at any time — your annotation layers remain editable until you explicitly **Flatten** them via **Edit → Flatten annotations**.
+</Note>
+
+## Annotating Existing Captures from the Library
+
+You are not limited to annotating captures right after they are taken. Shot lets you revisit and mark up any item already saved to your library.
+
+<Steps>
+  <Step title="Open your library">
+    Go to [shot.new/library](https://shot.new/library) or click **Library** in the Shot desktop app sidebar.
+  </Step>
+  <Step title="Select a capture">
+    Click the capture you want to annotate to open it in the viewer.
+  </Step>
+  <Step title="Enter the editor">
+    Click the **Edit** (pencil) icon in the top-right corner of the viewer. The full annotation toolbar loads with all your previous annotations intact and editable.
+  </Step>
+  <Step title="Save your changes">
+    Click **Save** when you are done. The capture's shareable link automatically reflects the updated version — no new link is generated.
+  </Step>
+</Steps>
+
+## Annotating Recordings
+
+Shot's editor supports drawing overlays and basic trimming for GIF and MP4 recordings, so you can mark up key moments before sharing.
+
+<AccordionGroup>
+  <Accordion title="Trim a Recording">
+    Open the recording in the editor. Drag the **in-point** and **out-point** handles on the timeline at the bottom of the editor to remove unwanted sections from the start or end. Click **Apply Trim** to commit. Trimming is non-destructive — the original file is preserved and you can re-trim at any time.
+  </Accordion>
+  <Accordion title="Drawing Overlay on Recordings">
+    Switch to the **Draw** tab above the timeline to enter drawing mode. Annotations you place here are pinned to a specific timestamp and appear as an overlay when the recording plays. Use the Arrow, Text, Rectangle, Circle, Freehand Draw, Blur, and Highlight tools exactly as you would on a screenshot. Step Numbers are not currently supported on recordings.
+  </Accordion>
+  <Accordion title="Exporting Annotated Recordings">
+    When you save an annotated recording, Shot re-encodes the file with the overlay baked in. MP4 exports preserve full quality; GIF exports are capped at 30 seconds and 720p. The shareable link updates to serve the new version automatically.
+
+    <Warning>
+      Re-encoding annotated recordings may take up to a minute for longer files. The original unannotated version remains accessible from **Edit → Version history** until you delete it.
+    </Warning>
+  </Accordion>
+</AccordionGroup>

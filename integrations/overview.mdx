@@ -1,0 +1,40 @@
+---
+title: "Connect Shot to Your Favorite Tools"
+sidebarTitle: "Overview"
+description: "Connect Shot to Slack, Notion, Jira, and more to share captures, embed recordings, and automate your workflow without leaving your tools."
+---
+
+Shot's integration ecosystem lets you move captures and recordings directly into the tools your team already uses. Every integration follows a simple OAuth-based connect flow — navigate to **Settings > Integrations**, choose the tool you want to connect, and authorize Shot in the popup window. Once connected, sharing options appear automatically in the Shot toolbar so you never have to leave your workflow to distribute a capture.
+
+## Available Integrations
+
+<CardGroup cols={2}>
+  <Card title="Slack" icon="slack" href="/integrations/slack">
+    Share captures directly to Slack channels and receive DM notifications when someone views your links.
+  </Card>
+  <Card title="Notion" icon="n" href="/integrations/notion">
+    Embed Shot captures as rich inline previews inside any Notion page with a simple paste or slash command.
+  </Card>
+  <Card title="Jira" icon="jira" href="/integrations/jira">
+    Attach screenshots and recordings to Jira issues directly from the Shot toolbar with a searchable issue picker.
+  </Card>
+  <Card title="Webhooks" icon="webhook" href="/api/webhooks">
+    Trigger custom automations via Zapier or your own endpoints whenever a capture is created or viewed.
+  </Card>
+</CardGroup>
+
+## How the Connect Flow Works
+
+All native integrations use OAuth so Shot never stores your credentials. When you initiate a connection from **Settings > Integrations**, Shot opens an authorization window hosted by the third-party service. After you approve the requested permissions, Shot receives a scoped access token and the integration becomes active for your workspace immediately.
+
+<Note>
+  Integration settings are workspace-scoped. Each workspace member connects their own account for personal integrations (such as Slack DMs), while workspace admins manage shared connections used by the whole team.
+</Note>
+
+## Custom Automations with Webhooks
+
+If your tool isn't listed above, Shot's webhook system gives you a flexible escape hatch. Register a webhook URL under **Settings > Integrations > Webhooks** and Shot will POST a JSON payload to your endpoint on events like `capture.created` and `capture.viewed`. You can wire these events directly into Zapier, Make, or any custom service you build.
+
+<Tip>
+  Use webhooks together with a native integration — for example, auto-attach a capture to Jira *and* fire a webhook to log it in your analytics pipeline simultaneously.
+</Tip>

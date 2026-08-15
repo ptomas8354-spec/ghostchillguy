@@ -1,0 +1,145 @@
+---
+title: "Install Shot on macOS, Windows, or Your Browser"
+sidebarTitle: "Installation"
+description: "Download and install the Shot desktop app on macOS or Windows, or add the Shot browser extension to Chrome or Firefox in minutes."
+---
+
+Shot runs as a native desktop app on macOS and Windows, and as a browser extension for Chrome and Firefox. Install the desktop app for system-wide screenshot and screen recording capabilities, or install the browser extension if you primarily want to capture web pages. You can run both side by side — they share your account and workspace seamlessly.
+
+## System Requirements
+
+Before you install, confirm your system meets the minimum requirements:
+
+| Platform | Minimum Version |
+|---|---|
+| macOS | 12 (Monterey) or later |
+| Windows | Windows 10 or later |
+| Chrome | Version 100 or later |
+| Firefox | Version 100 or later |
+
+## Installation
+
+<Tabs>
+  <Tab title="macOS">
+    <Steps>
+      <Step title="Download the macOS Installer">
+        Go to [shot.new/download](https://shot.new/download) and click **Download for macOS**. Your browser will download a `.dmg` disk image file.
+      </Step>
+
+      <Step title="Open the Disk Image">
+        Locate the downloaded `.dmg` file in your **Downloads** folder and double-click it to mount the disk image. A Finder window opens showing the **Shot** app icon alongside a shortcut to your **Applications** folder.
+      </Step>
+
+      <Step title="Drag Shot to Applications">
+        Drag the **Shot** icon onto the **Applications** folder shortcut. macOS copies Shot into your Applications folder. Once the copy finishes, eject the disk image by right-clicking it in Finder and selecting **Eject**.
+      </Step>
+
+      <Step title="Launch Shot for the First Time">
+        Open **Launchpad** or navigate to **Applications** in Finder and double-click **Shot**. If macOS shows a security prompt saying Shot is from an unidentified developer, go to **System Settings → Privacy & Security**, scroll to the Security section, and click **Open Anyway**.
+      </Step>
+
+      <Step title="Grant Screen Recording Permission">
+        Shot requires Screen Recording permission to capture your screen. On first launch, macOS will prompt you to grant this permission. Click **Open System Settings** in the prompt, then:
+
+        1. Open **System Settings → Privacy & Security → Screen Recording**.
+        2. Toggle on **Shot** in the list of applications.
+        3. Restart Shot when prompted.
+
+        <Warning>
+          Without Screen Recording permission, Shot can't capture your screen. If you accidentally dismiss the prompt, grant the permission manually by following the steps above.
+        </Warning>
+      </Step>
+
+      <Step title="Sign In to Your Account">
+        Shot opens to a sign-in screen. Enter the email and password you used at [shot.new/signup](https://shot.new/signup), or sign in with Google or GitHub. Once signed in, Shot appears in your menu bar and the global shortcut **Cmd + Shift + 5** is active.
+      </Step>
+    </Steps>
+  </Tab>
+
+  <Tab title="Windows">
+    <Steps>
+      <Step title="Download the Windows Installer">
+        Go to [shot.new/download](https://shot.new/download) and click **Download for Windows**. Your browser will download a `.exe` installer file.
+      </Step>
+
+      <Step title="Run the Installer">
+        Locate the downloaded `.exe` file in your **Downloads** folder and double-click it to launch the installer. If Windows Defender SmartScreen shows a warning, click **More info** and then **Run anyway** — Shot is signed and safe to install.
+      </Step>
+
+      <Step title="Complete the Setup Wizard">
+        Follow the setup wizard steps: accept the license agreement, choose an install location (the default is recommended), and decide whether to create a desktop shortcut. Click **Install** and wait for the installer to finish, then click **Finish** to launch Shot.
+      </Step>
+
+      <Step title="Grant Screen Capture Permission">
+        Windows 10 and later require apps to have screen capture access. When Shot launches for the first time, it will prompt you to allow screen capture. Click **Allow** in the system permission dialog.
+
+        <Note>
+          On some enterprise-managed Windows machines, screen capture permissions may be controlled by group policy. Contact your IT administrator if the permission prompt doesn't appear or Shot can't capture your screen.
+        </Note>
+      </Step>
+
+      <Step title="Sign In to Your Account">
+        Shot opens to a sign-in screen. Enter the email and password you used at [shot.new/signup](https://shot.new/signup), or sign in with Google or GitHub. Once signed in, Shot appears in the Windows system tray and the global shortcut **Ctrl + Shift + 5** is active.
+      </Step>
+    </Steps>
+  </Tab>
+
+  <Tab title="Browser Extension">
+    <Steps>
+      <Step title="Choose Your Browser">
+        Shot supports Chrome (and Chromium-based browsers like Edge and Brave) and Firefox. Pick the tab for your browser below.
+
+        <Tabs>
+          <Tab title="Chrome">
+            <Steps>
+              <Step title="Open the Chrome Web Store">
+                Visit the [Shot page on the Chrome Web Store](https://chrome.google.com/webstore). You must be signed in to a Google account to install extensions.
+              </Step>
+              <Step title="Install the Extension">
+                Click **Add to Chrome** on the Shot listing, then click **Add extension** in the confirmation dialog. Chrome installs the extension and the Shot icon appears in your browser toolbar. If you don't see it, click the puzzle-piece **Extensions** icon in the toolbar and pin Shot.
+              </Step>
+              <Step title="Sign In">
+                Click the Shot toolbar icon and sign in with the same credentials you use at [shot.new](https://shot.new). The extension is now ready to capture tabs, regions, and full pages.
+              </Step>
+            </Steps>
+          </Tab>
+          <Tab title="Firefox">
+            <Steps>
+              <Step title="Open Firefox Add-ons">
+                Visit the [Shot page on Firefox Add-ons](https://addons.mozilla.org). You must be signed in to a Firefox account to install add-ons, though Firefox may allow guest installation on some versions.
+              </Step>
+              <Step title="Install the Extension">
+                Click **Add to Firefox** on the Shot listing, then click **Add** in the permissions dialog. Firefox installs the extension and the Shot icon appears in your browser toolbar.
+              </Step>
+              <Step title="Sign In">
+                Click the Shot toolbar icon and sign in with the same credentials you use at [shot.new](https://shot.new). The extension is now ready to capture tabs, regions, and full pages.
+              </Step>
+            </Steps>
+          </Tab>
+        </Tabs>
+      </Step>
+    </Steps>
+
+    <Note>
+      The browser extension captures browser content only. To capture other apps, terminals, or your full desktop, install the [desktop app](#installation) alongside the extension.
+    </Note>
+  </Tab>
+</Tabs>
+
+## Keeping Shot Up to Date
+
+Shot updates itself automatically by default. When a new version is available, the desktop app downloads it in the background and applies it the next time you restart Shot. You'll see a small badge on the menu bar icon (macOS) or system tray icon (Windows) when a restart is needed.
+
+To check your current version or trigger a manual update check:
+
+- **macOS** — click the Shot icon in the menu bar, then select **Shot → Check for Updates**.
+- **Windows** — right-click the Shot icon in the system tray, then select **Check for Updates**.
+- **Browser extension** — Chrome and Firefox manage extension updates automatically. You can force an immediate update by going to your browser's extension management page and clicking the refresh/update button.
+
+<Tip>
+  To turn off automatic updates, go to **Settings → General → Auto-update** and toggle it off. Shot will still notify you when updates are available, but won't install them without your confirmation.
+</Tip>
+
+## Troubleshooting Installation
+
+If you run into problems during installation, the [Shot Help Center](https://shot.new/help) has platform-specific troubleshooting guides. Common issues — like Screen Recording permission not sticking on macOS or antivirus software blocking the Windows installer — are covered there with step-by-step fixes.
